@@ -1,0 +1,35 @@
+<svg width="215" height="106" viewBox="0 0 215 106" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.99902 9.02716C11.5531 13.8052 31.0052 23.3614 32.381 23.3614C33.7568 23.3614 40.5976 23.3614 43.8459 23.3614L71.935 15.3342L96.0113 30.2418H109.769L133.846 13.0407L145.884 17.0543L182.571 42.2826L191.17 38.269L212.38 0.999999" stroke="#A9DFD8" stroke-width="1.14674" stroke-linecap="round"/>
+<path d="M32.381 23.9349L1.99902 9.60065V71.4997H212.953V0.999755L190.958 38.9997L182.571 42.856L145.884 17.6278L133.846 13.6142L109.769 30.8153H102.89H96.0113L71.935 15.9077L43.846 23.9349H32.381Z" fill="url(#paint0_linear_1_159)"/>
+<circle cx="2" cy="8.99999" r="2" fill="#A9DFD8"/>
+<circle cx="31.9941" cy="23" r="2" fill="#A9DFD8"/>
+<circle cx="43.991" cy="23" r="2" fill="#A9DFD8"/>
+<circle cx="70.9852" cy="15" r="2" fill="#A9DFD8"/>
+<circle cx="95.9794" cy="30" r="2" fill="#A9DFD8"/>
+<circle cx="109.976" cy="30" r="2" fill="#A9DFD8"/>
+<circle cx="133.972" cy="13" r="2" fill="#A9DFD8"/>
+<circle cx="145.969" cy="17" r="2" fill="#A9DFD8"/>
+<circle cx="182.961" cy="42" r="2" fill="#A9DFD8"/>
+<circle cx="190.96" cy="38" r="2" fill="#A9DFD8"/>
+<circle cx="211.955" cy="2" r="2" fill="#A9DFD8"/>
+<path d="M1.99902 52.7894L18.6231 51.0693L40.9797 40.1752L70.7885 71.1372H102.317L138.431 60.2432L184.291 63.11L212.38 43.0421" stroke="#F2C8ED" stroke-width="1.14674" stroke-linecap="round"/>
+<path d="M18.6231 51.6426L1.99902 53.3627V106H212.953V43.0421L184.291 63.6834L161.964 62.0001L137.97 60.5001L102.317 71.7105H70.4842L40.9797 40.7486L18.6231 51.6426Z" fill="url(#paint1_linear_1_159)"/>
+<circle cx="2" cy="52.9999" r="2" fill="#F2C8ED"/>
+<circle cx="17.997" cy="50.9999" r="2" fill="#F2C8ED"/>
+<circle cx="40.9921" cy="40" r="2" fill="#F2C8ED"/>
+<circle cx="70.9852" cy="70.9999" r="2" fill="#F2C8ED"/>
+<circle cx="101.978" cy="70.9999" r="2" fill="#F2C8ED"/>
+<circle cx="137.971" cy="59.9999" r="2" fill="#F2C8ED"/>
+<circle cx="183.961" cy="62.9999" r="2" fill="#F2C8ED"/>
+<circle cx="212.955" cy="42" r="2" fill="#F2C8ED"/>
+<defs>
+<linearGradient id="paint0_linear_1_159" x1="105.477" y1="-3.88177" x2="106.953" y2="78.4433" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A9DFD8"/>
+<stop offset="1" stop-color="#1D1E26" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1_159" x1="105.977" y1="37.1053" x2="106.468" y2="106.496" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2C8ED"/>
+<stop offset="1" stop-color="#1D1E26" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

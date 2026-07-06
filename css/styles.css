@@ -1,0 +1,737 @@
+/* ============================================================
+   Salesway — Sales Management Dashboard
+   Figma: Sales Management Dashboard (Community) — adapted 1920x1080
+   ============================================================ */
+
+:root {
+  /* Palette (extracted from Figma) */
+  --bg: #171821;
+  --card: #21222D;
+  --card-inner: #171821;
+  --teal: #A9DFD8;
+  --pink: #F2C8ED;
+  --orange: #FEB95A;
+  --orange-alt: #FCB859;
+  --blue: #28AEF3;
+  --blue-alt: #20AEF3;
+  --bar-dark: #2B2B36;
+  --white: #FFFFFF;
+  --text-grey: #87888C;
+  --text-soft: #A0A0A0;
+  --text-light: #E8E8E8;
+  --text-search: #D2D2D2;
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --divider: #2C2D33;
+
+  --radius-card: 14px;
+  --radius-inner: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============================================================
+   Layout shell
+   ============================================================ */
+
+.app {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  min-height: 720px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 22px 32px;
+  border-right: 1px solid var(--divider);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 0;
+  margin-bottom: 44px;
+}
+
+.sidebar__brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__brand-mark img {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar__brand-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-grey);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.nav-item__icon {
+  width: 18px;
+  height: 18px;
+  /* source SVGs are #87888C-toned; keep as-is */
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-light);
+}
+
+.nav-item--active,
+.nav-item--active:hover {
+  background: var(--teal);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.sidebar__signout {
+  margin-top: auto;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 40px 22px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 620px;
+  max-width: 46vw;
+  height: 54px;
+  padding: 0 22px;
+  background: var(--card);
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: border-color 0.18s ease;
+  cursor: text;
+}
+
+.search:focus-within {
+  border-color: rgba(169, 223, 216, 0.45);
+}
+
+.search__icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.search__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.search__input::placeholder {
+  color: var(--text-search);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.header__bell {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  transition: background 0.18s ease;
+}
+
+.header__bell img {
+  width: 20px;
+  height: 22px;
+}
+
+.header__bell:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.header__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  transition: background 0.18s ease;
+}
+
+.header__profile:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.header__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.header__chevron {
+  width: 14px;
+  height: 7px;
+}
+
+/* ============================================================
+   Dashboard grid
+   ============================================================ */
+
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 32fr 36fr 32fr;
+  grid-template-rows: 0.84fr 0.94fr 1fr;
+  grid-template-areas:
+    "sales    sales    level"
+    "products products fulfilment"
+    "earnings visitor  visitor";
+  gap: 20px;
+  padding: 0 40px 36px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card--sales      { grid-area: sales; }
+.card--level      { grid-area: level; }
+.card--products   { grid-area: products; }
+.card--fulfilment { grid-area: fulfilment; }
+.card--earnings   { grid-area: earnings; }
+.card--visitors   { grid-area: visitor; }
+
+.card__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.card__subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.card__subtitle--grey {
+  color: var(--text-grey);
+}
+
+/* Shared card footer (legend rows above a hairline) */
+.card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 46px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--line);
+}
+
+.card__footer--split {
+  gap: 0;
+  justify-content: space-around;
+}
+
+.card__footer-divider {
+  width: 0.5px;
+  height: 22px;
+  background: var(--line-strong);
+}
+
+.card__footer-divider--tall {
+  height: 44px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+/* ============================================================
+   Today's Sales
+   ============================================================ */
+
+.card--sales .card__head {
+  margin-bottom: 22px;
+}
+
+.stats {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  min-height: 0;
+}
+
+.stat {
+  background: var(--card-inner);
+  border-radius: var(--radius-inner);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.18s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+.stat__icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+}
+
+.stat__value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.stat__label {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.stat__delta {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.stat__delta--orange { color: var(--orange); }
+.stat__delta--teal   { color: var(--teal); }
+.stat__delta--pink   { color: var(--pink); }
+.stat__delta--blue   { color: var(--blue-alt); }
+
+/* ============================================================
+   Level
+   ============================================================ */
+
+.level__chart {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 18px 34px 14px;
+}
+
+.level-bar {
+  position: relative;
+  width: 17px;
+  height: 100%;
+}
+
+.level-bar__service,
+.level-bar__volume {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+}
+
+.level-bar__service { background: var(--bar-dark); }
+.level-bar__volume  { background: var(--teal); }
+
+/* ============================================================
+   Top Products
+   ============================================================ */
+
+.products {
+  flex: 1;
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+
+.products th {
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-grey);
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.products td {
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--line);
+  vertical-align: middle;
+}
+
+.products tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.products__col-index { width: 8%; }
+.products__col-name  { width: 34%; }
+.products__col-pop   { width: 42%; }
+.products__col-sales { width: 16%; }
+
+.products__index {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.products__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.pop-bar {
+  position: relative;
+  width: 82%;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--bar-dark);
+}
+
+.pop-bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+}
+
+.pop-bar__fill--orange { background: var(--orange-alt); }
+.pop-bar__fill--teal   { background: var(--teal); }
+.pop-bar__fill--blue   { background: var(--blue); }
+.pop-bar__fill--pink   { background: var(--pink); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0.5px solid;
+}
+
+.badge--orange {
+  color: var(--orange-alt);
+  border-color: var(--orange-alt);
+  background: rgba(252, 184, 89, 0.12);
+}
+
+.badge--teal {
+  color: var(--teal);
+  border-color: var(--teal);
+  background: rgba(169, 223, 216, 0.12);
+}
+
+.badge--blue {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: rgba(40, 174, 243, 0.12);
+}
+
+.badge--pink {
+  color: var(--pink);
+  border-color: var(--pink);
+  background: rgba(242, 200, 237, 0.12);
+}
+
+/* ============================================================
+   Customer Fulfilment
+   ============================================================ */
+
+.fulfilment__chart {
+  flex: 1;
+  min-height: 0;
+  margin: 16px 0 14px;
+}
+
+.fulfilment__chart img {
+  width: 100%;
+  height: 100%;
+}
+
+.fulfilment__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+}
+
+.fulfilment__value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* ============================================================
+   Earnings
+   ============================================================ */
+
+.card--earnings {
+  position: relative;
+}
+
+.earnings__amount {
+  margin-top: 12px;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.earnings__note {
+  margin-top: 12px;
+  max-width: 210px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-grey);
+}
+
+.earnings__meter {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding: 10px 6px 6px;
+}
+
+.earnings__meter img {
+  width: 74%;
+  max-width: 240px;
+  height: auto;
+}
+
+/* ============================================================
+   Visitor Insights
+   ============================================================ */
+
+.visitors__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.visitors__tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: var(--card-inner);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.visitors__tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange-alt);
+}
+
+.visitors__chart {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.visitors__y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 2px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.visitors__plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.visitors__graph {
+  width: 100%;
+  height: 100%;
+}
+
+.visitors__highlight {
+  position: absolute;
+  top: 0;
+  left: 45%;
+  height: 100%;
+  width: 8px;
+}
+
+.visitors__x-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 0 calc(30px + 16px);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* ============================================================
+   Responsive fallback (below 1440px allow scrolling)
+   ============================================================ */
+
+@media (max-width: 1440px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "sales     sales"
+      "level     fulfilment"
+      "products  products"
+      "earnings  visitor";
+  }
+
+  .card {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "sales" "level" "products" "fulfilment" "earnings" "visitor";
+  }
+}

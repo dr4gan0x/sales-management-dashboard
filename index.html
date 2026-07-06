@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salesway — Sales Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__brand-mark">
+          <img src="assets/icon-dashboard.svg" alt="" />
+        </span>
+        <span class="sidebar__brand-name">Salesway</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="#" class="nav-item nav-item--active">
+          <img src="assets/icon-dashboard.svg" alt="" class="nav-item__icon nav-item__icon--dark" />
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-profile.svg" alt="" class="nav-item__icon" />
+          <span>Profile</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-leaderboard.svg" alt="" class="nav-item__icon" />
+          <span>Leaderboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-order.svg" alt="" class="nav-item__icon" />
+          <span>Order</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-product.svg" alt="" class="nav-item__icon" />
+          <span>Product</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-sales-report.svg" alt="" class="nav-item__icon" />
+          <span>Sales Report</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-message.svg" alt="" class="nav-item__icon" />
+          <span>Message</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-settings.svg" alt="" class="nav-item__icon" />
+          <span>Settings</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-favourite.svg" alt="" class="nav-item__icon" />
+          <span>Favourite</span>
+        </a>
+        <a href="#" class="nav-item">
+          <img src="assets/icon-history.svg" alt="" class="nav-item__icon" />
+          <span>History</span>
+        </a>
+      </nav>
+
+      <a href="#" class="nav-item sidebar__signout">
+        <img src="assets/icon-signout.svg" alt="" class="nav-item__icon" />
+        <span>Signout</span>
+      </a>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+
+      <!-- Header -->
+      <header class="header">
+        <label class="search" for="search-input">
+          <img src="assets/search.svg" alt="" class="search__icon" />
+          <input id="search-input" type="text" class="search__input" placeholder="Search here..." />
+        </label>
+
+        <div class="header__actions">
+          <button class="header__bell" type="button" aria-label="Notifications">
+            <img src="assets/notification.svg" alt="" />
+          </button>
+          <button class="header__profile" type="button">
+            <img src="assets/profile.png" alt="Profile" class="header__avatar" />
+            <img src="assets/chevron-down.svg" alt="" class="header__chevron" />
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard grid -->
+      <main class="grid">
+
+        <!-- ===== Today's Sales ===== -->
+        <section class="card card--sales">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Today&rsquo;s Sales</h2>
+              <p class="card__subtitle">Sales Summary</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <article class="stat">
+              <img src="assets/icon-total-sales.svg" alt="" class="stat__icon" />
+              <h3 class="stat__value">$5k</h3>
+              <p class="stat__label">Total Sales</p>
+              <p class="stat__delta stat__delta--orange">+10% from yesterday</p>
+            </article>
+            <article class="stat">
+              <img src="assets/icon-total-order.svg" alt="" class="stat__icon" />
+              <h3 class="stat__value">500</h3>
+              <p class="stat__label">Total Order</p>
+              <p class="stat__delta stat__delta--teal">+8% from yesterday</p>
+            </article>
+            <article class="stat">
+              <img src="assets/icon-product-sold.svg" alt="" class="stat__icon" />
+              <h3 class="stat__value">9</h3>
+              <p class="stat__label">Product Sold</p>
+              <p class="stat__delta stat__delta--pink">+2% from yesterday</p>
+            </article>
+            <article class="stat">
+              <img src="assets/icon-new-customer.svg" alt="" class="stat__icon" />
+              <h3 class="stat__value">12</h3>
+              <p class="stat__label">New Customer</p>
+              <p class="stat__delta stat__delta--blue">+3% from yesterday</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== Level ===== -->
+        <section class="card card--level">
+          <h2 class="card__title">Level</h2>
+
+          <div class="level__chart">
+            <div class="level-bar"><span class="level-bar__service" style="height:81.3%"></span><span class="level-bar__volume" style="height:41.1%"></span></div>
+            <div class="level-bar"><span class="level-bar__service" style="height:100%"></span><span class="level-bar__volume" style="height:51.4%"></span></div>
+            <div class="level-bar"><span class="level-bar__service" style="height:81.3%"></span><span class="level-bar__volume" style="height:33.6%"></span></div>
+            <div class="level-bar"><span class="level-bar__service" style="height:73.8%"></span><span class="level-bar__volume" style="height:16.8%"></span></div>
+            <div class="level-bar"><span class="level-bar__service" style="height:57%"></span><span class="level-bar__volume" style="height:29.9%"></span></div>
+            <div class="level-bar"><span class="level-bar__service" style="height:61.7%"></span><span class="level-bar__volume" style="height:41.1%"></span></div>
+          </div>
+
+          <div class="card__footer">
+            <div class="legend">
+              <span class="legend__dot" style="background:#A9DFD8"></span>
+              <span class="legend__label">Volume</span>
+            </div>
+            <span class="card__footer-divider"></span>
+            <div class="legend">
+              <span class="legend__dot" style="background:#2B2B36"></span>
+              <span class="legend__label">Service</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Top Products ===== -->
+        <section class="card card--products">
+          <h2 class="card__title">Top Products</h2>
+
+          <table class="products">
+            <thead>
+              <tr>
+                <th class="products__col-index">#</th>
+                <th class="products__col-name">Name</th>
+                <th class="products__col-pop">Popularity</th>
+                <th class="products__col-sales">Sales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="products__index">01</td>
+                <td class="products__name">Home Decore Range</td>
+                <td>
+                  <div class="pop-bar"><span class="pop-bar__fill pop-bar__fill--orange" style="width:78%"></span></div>
+                </td>
+                <td><span class="badge badge--orange">46%</span></td>
+              </tr>
+              <tr>
+                <td class="products__index">02</td>
+                <td class="products__name">Disney Princess Dress</td>
+                <td>
+                  <div class="pop-bar"><span class="pop-bar__fill pop-bar__fill--teal" style="width:62%"></span></div>
+                </td>
+                <td><span class="badge badge--teal">17%</span></td>
+              </tr>
+              <tr>
+                <td class="products__index">03</td>
+                <td class="products__name">Bathroom Essentials</td>
+                <td>
+                  <div class="pop-bar"><span class="pop-bar__fill pop-bar__fill--blue" style="width:49%"></span></div>
+                </td>
+                <td><span class="badge badge--blue">19%</span></td>
+              </tr>
+              <tr>
+                <td class="products__index">04</td>
+                <td class="products__name">Apple Smartwatch</td>
+                <td>
+                  <div class="pop-bar"><span class="pop-bar__fill pop-bar__fill--pink" style="width:30%"></span></div>
+                </td>
+                <td><span class="badge badge--pink">29%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ===== Customer Fulfilment ===== -->
+        <section class="card card--fulfilment">
+          <h2 class="card__title">Customer Fulfilment</h2>
+
+          <div class="fulfilment__chart">
+            <img src="assets/fulfilment-graph.svg" alt="Customer fulfilment chart" />
+          </div>
+
+          <div class="card__footer card__footer--split">
+            <div class="fulfilment__stat">
+              <div class="legend">
+                <span class="legend__dot" style="background:#A9DFD8"></span>
+                <span class="legend__label">Last Month</span>
+              </div>
+              <span class="fulfilment__value">$4,087</span>
+            </div>
+            <span class="card__footer-divider card__footer-divider--tall"></span>
+            <div class="fulfilment__stat">
+              <div class="legend">
+                <span class="legend__dot" style="background:#F2C8ED"></span>
+                <span class="legend__label">This Month</span>
+              </div>
+              <span class="fulfilment__value">$5,506</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Earnings ===== -->
+        <section class="card card--earnings">
+          <div class="earnings__body">
+            <h2 class="card__title">Earnings</h2>
+            <p class="card__subtitle card__subtitle--grey">Total Expense</p>
+            <p class="earnings__amount">$6078.76</p>
+            <p class="earnings__note">Profit is 48% More than last Month</p>
+          </div>
+          <div class="earnings__meter">
+            <img src="assets/earnings-meter.svg" alt="80% earnings meter" />
+          </div>
+        </section>
+
+        <!-- ===== Visitor Insights ===== -->
+        <section class="card card--visitors">
+          <div class="visitors__head">
+            <h2 class="card__title">Visitor Insights</h2>
+            <div class="visitors__tag">
+              <span class="visitors__tag-dot"></span>
+              <span>New Visitors</span>
+            </div>
+          </div>
+
+          <div class="visitors__chart">
+            <div class="visitors__y-axis">
+              <span>500</span><span>400</span><span>300</span><span>200</span><span>100</span><span>0</span>
+            </div>
+            <div class="visitors__plot">
+              <img src="assets/visitor-graph.svg" alt="Visitor insights chart" class="visitors__graph" />
+              <img src="assets/chart-highlight.svg" alt="" class="visitors__highlight" />
+            </div>
+          </div>
+
+          <div class="visitors__x-axis">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
